@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>파미 식물 가이드</title>
+<title>파미 식물램프 가이드</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -55,7 +55,6 @@
   color-scheme: dark;
 }
 
-html{font-size:16px}
 html{font-size:16px}
 @media (max-width:640px){
   html{font-size:19px}
@@ -187,7 +186,6 @@ body::before{
 }
 .ph-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ph-name{font-size:1.5rem;font-weight:600}
-.ph-sci{font-style:italic;color:var(--muted);font-size:.92rem;margin-top:3px}
 .badge{
   font-size:.74rem;font-weight:600;color:var(--accent);background:var(--surface-2);
   border-radius:999px;padding:5px 11px;white-space:nowrap;
@@ -204,7 +202,16 @@ body::before{
 }
 .fami svg{width:22px;height:22px;flex:none;color:var(--glow)}
 .fami .k{font-size:.74rem;color:var(--muted);letter-spacing:.03em}
-.fami .v{font-size:1.05rem;font-weight:600;color:var(--fg)}
+.fami .v{font-size:1.15rem;font-weight:700;color:var(--fg)}
+.fami .sub{font-size:.82rem;color:var(--muted);margin-top:2px}
+
+.dist-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.dist-compare .opt{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;min-width:0}
+.dist-compare .opt.active{border-color:var(--glow);background:var(--glow-soft)}
+.dist-compare .opt .nm{font-size:.76rem;color:var(--muted);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dist-compare .opt.active .nm{color:var(--fg);font-weight:600}
+.dist-compare .opt .d{font-size:.84rem;font-weight:600;font-family:"IBM Plex Mono",ui-monospace,monospace}
+@media (max-width:480px){.dist-compare{grid-template-columns:1fr}}
 
 .grid{
   display:grid;grid-template-columns:1fr 1fr;gap:1px;
@@ -220,22 +227,9 @@ body::before{
 .note{margin-top:14px;font-size:.88rem;color:var(--muted);line-height:1.55;padding:12px 14px;background:var(--surface-2);border-radius:10px}
 .note b{color:var(--fg);font-weight:600}
 
-.src{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap}
-.src a{font-size:.8rem;color:var(--accent);text-decoration:none}
-.src a:hover{text-decoration:underline}
-
-.more-list{display:flex;flex-direction:column;gap:0}
-.more-list .row{display:flex;align-items:center;justify-content:space-between;padding:11px 2px;border-bottom:1px solid var(--border);cursor:pointer}
-.more-list .row:last-child{border-bottom:none}
-.more-list .row:hover .nm{color:var(--accent)}
-.more-list .nm{font-weight:500}
-.more-list .fami-mini{font-size:.78rem;color:var(--muted)}
-
 .browse{margin-top:28px}
 .browse summary{cursor:pointer;font-size:.88rem;color:var(--muted);padding:8px 0;list-style:none}
 .browse summary::-webkit-details-marker{display:none}
-.browse summary:before{content:"전체 식물 목록 (300종)";}
-.browse[open] summary:before{content:"목록 접기";}
 .cat-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
 .cat-tab{font-size:.76rem;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);cursor:pointer;color:var(--muted)}
 .cat-tab.active{border-color:var(--accent);color:var(--accent);background:var(--surface-2)}
@@ -258,8 +252,8 @@ footer{margin-top:36px;text-align:center;font-size:.76rem;color:var(--muted)}
       <span class="mark">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22V12M12 12C12 7 9 4 4 4c0 5 3 8 8 8ZM12 12c0-5 3-8 8-8 0 5-3 8-8 8Z"/></svg>
       </span>
-      <h1>파미 식물 가이드</h1>
-      <span class="tag">내 식물에 맞는 파미 찾기</span>
+      <h1>파미 식물램프 가이드</h1>
+      <span class="tag">내 식물에 맞는 파미램프 찾기</span>
     </div>
     <div class="searchbox">
       <input id="q" type="text" placeholder="식물 이름을 검색해보세요" autocomplete="off" aria-label="식물 이름 검색">
@@ -274,19 +268,19 @@ footer{margin-top:36px;text-align:center;font-size:.76rem;color:var(--muted)}
   <div class="content">
     <div id="emptyState" class="empty">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <h2 data-count>300종의 식물 데이터를 불러오는 중…</h2>
-      <p>식물 이름을 입력하면 추천 파미와 재배 정보를 보여드려요.</p>
+      <h2 data-count>식물 데이터를 불러오는 중…</h2>
+      <p>식물 이름을 입력하면 추천 파미램프와 재배 정보를 보여드려요.</p>
     </div>
 
     <div id="result" class="result"></div>
 
     <details class="browse">
-      <summary></summary>
+      <summary id="browseSummary">전체 식물 목록</summary>
       <div class="cat-tabs" id="catTabs"></div>
       <div class="cat-grid" id="catGrid"></div>
     </details>
 
-    <footer>라이팜 파미 · 300종 식물 데이터 기준 · 재배 환경에 따라 세부 설정은 달라질 수 있어요</footer>
+    <footer>라이팜 파미 · <span data-fcount></span>종 식물 데이터 기준 · 재배 환경에 따라 세부 설정은 달라질 수 있어요</footer>
   </div>
 </div>
 
@@ -303,7 +297,6 @@ footer{margin-top:36px;text-align:center;font-size:.76rem;color:var(--muted)}
     catTabs: document.getElementById('catTabs'),
     catGrid: document.getElementById('catGrid')
   };
-  var QUICK = ["몬스테라","스투키","올리브나무","스위트바질","뱅갈고무나무"];
   var activeIndex = -1;
   var currentMatches = [];
 
@@ -423,38 +416,51 @@ footer{margin-top:36px;text-align:center;font-size:.76rem;color:var(--muted)}
     return '<div class="cell"><div class="k">' + k + '</div><div class="v' + (mono ? ' mono' : '') + '">' + escapeHtml(v) + '</div></div>';
   }
 
+  function distCompareHtml(p){
+    var options = [
+      { nm: '파미프로', d: p.dPro },
+      { nm: '파미프로맥스A', d: p.dMaxA },
+      { nm: '파미프로맥스B', d: p.dMaxB }
+    ].filter(function(o){ return o.d; });
+    if (!options.length) return '';
+    var html = '<div class="dist-compare">';
+    options.forEach(function(o){
+      var isActive = o.nm === p.beam;
+      html += '<div class="opt' + (isActive ? ' active' : '') + '">' +
+        '<div class="nm">' + escapeHtml(o.nm) + '</div>' +
+        '<div class="d">' + escapeHtml(o.d) + '</div>' +
+        '</div>';
+    });
+    html += '</div>';
+    return html;
+  }
+
   function renderDetail(p){
     els.emptyState.style.display = 'none';
     var html = '';
     html += '<div class="card">';
-    html += '<div class="ph-head"><div><div class="ph-name">' + escapeHtml(p.n) + '</div>';
-    if (p.sc) html += '<div class="ph-sci">' + escapeHtml(p.sc) + '</div>';
-    html += '</div><span class="badge">' + escapeHtml(p.cat || '') + (p.sub ? ' · ' + escapeHtml(p.sub) : '') + '</span></div>';
+    html += '<div class="ph-head"><div class="ph-name">' + escapeHtml(p.n) + '</div>';
+    html += '<span class="badge">' + escapeHtml(p.cat || '') + (p.sub ? ' · ' + escapeHtml(p.sub) : '') + '</span></div>';
 
     html += '<div class="fami">' +
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 2a6 6 0 00-4 10.5c.6.6 1 1.3 1 2.5h6c0-1.2.4-1.9 1-2.5A6 6 0 0012 2z"/></svg>' +
-      '<div><div class="k">추천 파미</div><div class="v">' + escapeHtml(p.fami || '-') + '</div></div>' +
+      '<div><div class="k">추천 파미램프</div><div class="v">' + escapeHtml(p.beam || '-') + '</div>' +
+      '<div class="sub">' + escapeHtml(p.fami || '') + (p.dist ? ' · 권장거리 ' + escapeHtml(p.dist) : '') + '</div></div>' +
       '</div>';
+
+    html += distCompareHtml(p);
 
     html += '<div class="grid">';
     html += fieldRow('광 요구도', p.light);
-    html += fieldRow('배광 방식', p.beam);
-    html += fieldRow('권장 거리', p.dist, true);
     html += fieldRow('권장 PPFD', p.ppfd, true);
     html += fieldRow('점등 시간', p.hrs, true);
-    html += fieldRow('배치 위치', p.pos);
+    html += fieldRow('식물 위치', p.pos);
     html += fieldRow('추천 흙', p.soil);
-    html += fieldRow('물주기 성향', p.water);
-    html += fieldRow('권장 온도', p.temp, true);
+    html += fieldRow('물주기', p.water);
     html += fieldRow('권장 습도', p.humid, true);
     html += '</div>';
 
-    if (p.note) html += '<div class="note"><b>특이사항.</b> ' + escapeHtml(p.note) + '</div>';
-
-    var srcs = [];
-    if (p.src1) srcs.push('<a href="' + escapeHtml(p.src1) + '" target="_blank" rel="noopener">학명 참고자료 ↗</a>');
-    if (p.src2) srcs.push('<a href="' + escapeHtml(p.src2) + '" target="_blank" rel="noopener">재배 참고자료 ↗</a>');
-    if (srcs.length) html += '<div class="src">' + srcs.join('') + '</div>';
+    if (p.note) html += '<div class="note"><b>참고사항.</b> ' + escapeHtml(p.note) + '</div>';
 
     html += '</div>';
     els.result.innerHTML = html;
@@ -530,9 +536,12 @@ footer{margin-top:36px;text-align:center;font-size:.76rem;color:var(--muted)}
   });
 
   function renderChips(){
+    var top = DATA.filter(function(p){ return p.rank; })
+                  .sort(function(a, b){ return a.rank - b.rank; })
+                  .slice(0, 5);
     var html = '<span class="lbl">인기 검색</span>';
-    QUICK.forEach(function(name){
-      html += '<button type="button" class="chip" data-name="' + escapeHtml(name) + '">' + escapeHtml(name) + '</button>';
+    top.forEach(function(p){
+      html += '<button type="button" class="chip" data-name="' + escapeHtml(p.n) + '">' + escapeHtml(p.n) + '</button>';
     });
     els.chips.innerHTML = html;
     els.chips.addEventListener('click', function(e){
@@ -572,11 +581,19 @@ footer{margin-top:36px;text-align:center;font-size:.76rem;color:var(--muted)}
     draw();
   }
 
+  var browseDetails = document.querySelector('.browse');
+  var browseSummary = document.getElementById('browseSummary');
+  browseDetails.addEventListener('toggle', function(){
+    browseSummary.textContent = browseDetails.open ? '목록 접기' : ('전체 식물 목록 (' + DATA.length + '종)');
+  });
+
   fetch('./plantdb.json')
     .then(function(r){ return r.json(); })
     .then(function(data){
       DATA = data;
-      document.querySelector('[data-count]').textContent = DATA.length + '종의 식물, 어떤 파미가 필요하신가요?';
+      document.querySelector('[data-count]').textContent = DATA.length + '종의 식물, 어떤 파미램프가 필요하신가요?';
+      document.querySelector('[data-fcount]').textContent = DATA.length;
+      browseSummary.textContent = '전체 식물 목록 (' + DATA.length + '종)';
       renderChips();
       renderBrowse();
     })
